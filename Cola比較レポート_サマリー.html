@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cola戦略サマリー｜Green Cola × NOPE</title>
+<style>
+  :root {
+    --g: #00C853; --g-light: #E8F5E9; --g-mid: #2E7D32;
+    --n: #E91E8C; --n-light: #FCE4EC; --n-mid: #880E4F;
+    --black: #111; --gray: #F7F7F7; --border: #E0E0E0; --text: #222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Kaku Gothic Pro', 'Noto Sans JP', sans-serif; background: #FAFAFA; color: var(--text); line-height: 1.75; }
+
+  /* HERO */
+  .hero { background: var(--black); color: #fff; padding: 48px 24px 40px; text-align: center; }
+  .hero-tags { display: flex; gap: 12px; justify-content: center; margin-bottom: 18px; flex-wrap: wrap; }
+  .tag { padding: 6px 18px; border-radius: 99px; font-weight: 800; font-size: 0.85rem; }
+  .tag-g { background: var(--g); color: #000; }
+  .tag-n { background: var(--n); color: #fff; }
+  .hero h1 { font-size: 1.6rem; font-weight: 900; line-height: 1.45; }
+  .hero h1 em { font-style: normal; }
+  .hero h1 em.g { color: var(--g); }
+  .hero h1 em.n { color: var(--n); }
+  .hero-sub { color: #aaa; font-size: 0.85rem; margin-top: 10px; }
+  .hero-note { display: inline-block; margin-top: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 8px 18px; font-size: 0.82rem; color: #ccc; }
+
+  /* LAYOUT */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 52px 0 40px; }
+  .section-alt { background: #fff; }
+  .divider { height: 3px; background: linear-gradient(to right, var(--g), var(--n)); }
+
+  /* CHAPTER HEADER */
+  .ch { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  .ch-num { background: var(--black); color: #fff; font-weight: 900; font-size: 0.75rem; padding: 5px 12px; border-radius: 4px; letter-spacing: 0.05em; white-space: nowrap; }
+  .ch h2 { font-size: 1.35rem; font-weight: 900; color: var(--black); }
+
+  /* VS SPLIT */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+  .vs-card { border-radius: 10px; padding: 22px; }
+  .vs-card h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .vs-card p, .vs-card li { font-size: 0.9rem; line-height: 1.75; }
+  .vs-card ul { padding-left: 16px; }
+  .vs-card li { margin-bottom: 6px; }
+  .g-card { background: var(--g-light); border: 2px solid var(--g); }
+  .g-card h3 { color: var(--g-mid); }
+  .n-card { background: var(--n-light); border: 2px solid var(--n); }
+  .n-card h3 { color: var(--n-mid); }
+
+  /* INSIGHT CALL-OUT */
+  .callout { border-left: 5px solid; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 18px 0; }
+  .callout-g { border-color: var(--g); background: var(--g-light); }
+  .callout-n { border-color: var(--n); background: var(--n-light); }
+  .callout-b { border-color: var(--black); background: var(--gray); }
+  .callout p { font-size: 0.92rem; }
+  .callout strong { color: var(--black); }
+
+  /* POINT BOX */
+  .points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+  .point { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); border-top: 4px solid; }
+  .point-g { border-top-color: var(--g); }
+  .point-n { border-top-color: var(--n); }
+  .point-b { border-top-color: var(--black); }
+  .point .label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .point-g .label { color: var(--g-mid); }
+  .point-n .label { color: var(--n-mid); }
+  .point-b .label { color: #555; }
+  .point h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; color: var(--black); line-height: 1.4; }
+  .point p { font-size: 0.87rem; line-height: 1.7; color: #444; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: var(--black); color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--gray); }
+  td.lbl { font-weight: 700; background: #EFEFEF !important; white-space: nowrap; }
+  td.gtd { background: var(--g-light) !important; }
+  td.ntd { background: var(--n-light) !important; }
+  .th-g { background: var(--g-mid) !important; }
+  .th-n { background: var(--n-mid) !important; }
+
+  /* NO COMPARISON */
+  .no-box { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin: 24px 0; }
+  .no-center { font-size: 2rem; font-weight: 900; color: #ccc; text-align: center; }
+  .no-card { border-radius: 12px; padding: 24px; text-align: center; }
+  .no-word { font-size: 2.5rem; font-weight: 900; margin-bottom: 12px; }
+  .no-g .no-word { color: var(--g-mid); }
+  .no-n .no-word { color: var(--n-mid); }
+  .no-card p { font-size: 0.88rem; line-height: 1.7; }
+  .no-card .arrow { font-size: 0.82rem; font-weight: 800; margin-top: 10px; padding: 6px 14px; border-radius: 99px; display: inline-block; }
+  .no-g .arrow { background: var(--g); color: #000; }
+  .no-n .arrow { background: var(--n); color: #fff; }
+
+  /* JOURNEY MINI */
+  .journey-mini { display: flex; align-items: flex-start; gap: 0; margin: 16px 0; overflow-x: auto; padding-bottom: 8px; }
+  .jstep { flex: 1; min-width: 100px; text-align: center; position: relative; }
+  .jstep::after { content: '▶'; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: #ccc; z-index: 1; }
+  .jstep:last-child::after { display: none; }
+  .jdot { width: 36px; height: 36px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: #fff; }
+  .jdot-g { background: var(--g-mid); }
+  .jdot-n { background: var(--n-mid); }
+  .jstep .jlabel { font-size: 0.75rem; font-weight: 700; color: #555; margin-bottom: 4px; }
+  .jstep .jdesc { font-size: 0.72rem; line-height: 1.5; color: #777; padding: 0 4px; }
+
+  /* BADGE */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; }
+  .badge-g { background: var(--g); color: #000; }
+  .badge-n { background: var(--n); color: #fff; }
+  .badge-b { background: var(--black); color: #fff; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: #666; text-align: center; padding: 28px; font-size: 0.82rem; }
+  footer a { color: #888; }
+
+  p { margin-bottom: 10px; }
+  ul { padding-left: 18px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+  h3 { font-size: 1.05rem; font-weight: 800; margin: 22px 0 10px; }
+
+  @media(max-width: 640px) {
+    .vs, .no-box { grid-template-columns: 1fr; }
+    .no-center { display: none; }
+    .hero h1 { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tags">
+    <span class="tag tag-g">🟢 Green Cola</span>
+    <span style="color:#666; align-self:center;">vs</span>
+    <span class="tag tag-n">🩷 ギルティ炭酸 NOPE</span>
+  </div>
+  <h1>マーケティング戦略<br><em class="g">特徴</em>ポイント<em style="color:#aaa;">まとめ</em></h1>
+  <p class="hero-sub">チャプター4〜10 ／ 戦略的示唆エッセンス版</p>
+  <span class="hero-note">📄 詳細版は「Cola比較レポート.html」を参照</span>
+</div>
+<div class="divider"></div>
+
+<!-- ===== CH4: 3C ===== -->
+<div class="section" id="c4">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 4</span>
+      <h2>3C分析：最も重要な顧客インサイト</h2>
+    </div>
+
+    <div class="callout callout-b">
+      <p><strong>注目すべき点：</strong>両ブランドとも「顧客の心理的葛藤」を正確に捉えているが、その葛藤の<strong>正反対の側面</strong>に着目している。</p>
+    </div>
+
+    <div class="vs">
+      <div class="vs-card g-card">
+        <h3>🟢 Green Cola が解消した葛藤</h3>
+        <p>消費者は「コーラが飲みたい」という欲求と「体に悪いものは飲みたくない」という理性の<strong>ジレンマ</strong>を常に抱えている。</p>
+        <p style="margin-top:10px;">既存のダイエットコーラはこれを「まずまず解決」してきたが、アスパルテームへの不安・独特の後味という不満は未解決だった。</p>
+        <p style="margin-top:10px;"><strong>→ ステビアによるゼロカロリーで「完全解消」を訴求</strong></p>
+      </div>
+      <div class="vs-card n-card">
+        <h3>🩷 NOPE が解消した葛藤</h3>
+        <p>消費者は「本当は甘い飲み物が飲みたい」という欲求を<strong>健康志向という社会的規範</strong>で日々ガマンしている。</p>
+        <p style="margin-top:10px;">この「封印された欲求」は潜在的ニーズとして大きく蓄積しており、NOPEはそれを「ギルティ消費として許可する」ことで解放した。</p>
+        <p style="margin-top:10px;"><strong>→ タブーを肯定することで「解放」を訴求</strong></p>
+      </div>
+    </div>
+
+    <h3>🩷 NOPEで最も重要な発見：ターゲットのズレが示したこと</h3>
+    <div class="points">
+      <div class="point point-n">
+        <div class="label">想定ターゲット</div>
+        <h4>10〜20代の若年男性</h4>
+        <p>エナジードリンク・ジャンク飲料好き、話題性重視の層を想定していた。</p>
+      </div>
+      <div class="point point-n">
+        <div class="label">実際のコアユーザー</div>
+        <h4>40〜60代のミドル・シニア男性</h4>
+        <p>3本以上のリピート購入（ヘビーユーザー）率が<strong>高年齢層ほど高い</strong>という逆転現象が起きた。</p>
+      </div>
+      <div class="point point-b">
+        <div class="label">戦略的示唆</div>
+        <h4>「隠れた多数派の潜在欲求」を捉えていた</h4>
+        <p>ターゲットが想定外にズレたことは失敗ではなく、「健康志向に縛られた中高年男性」という<strong>より大きな市場</strong>を偶然にも掘り当てた証拠だった。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-n">
+      <p><strong>飲用オケージョンの発見：</strong>購買ピークは「昼ランチ」と「夕方15〜18時」に集中。当初想定した「深夜・週末の背徳消費」ではなく、<strong>仕事中のストレス解消ドリンク</strong>として機能していた。「ストレス溶解」というオケージョン定義の正確さを裏付ける結果だった。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH5: TARGET ===== -->
+<div class="section section-alt" id="c5">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 5</span>
+      <h2>ターゲット戦略：なぜこのアプローチなのか</h2>
+    </div>
+
+    <div class="vs">
+      <div class="vs-card g-card">
+        <h3>🟢 なぜ「テレビCMなし×WEB CM」なのか</h3>
+        <p><strong>Z世代はマス広告への免疫が高く、テレビCMを信頼しない。</strong>彼らが信頼するのは「自分と同じ価値観を持つ人間からの発信」のみ。</p>
+        <ul style="margin-top:10px;">
+          <li>だからキャストは「著名タレント」ではなく<strong>Z世代が等身大で見るインフルエンサー</strong></li>
+          <li>「NO IS SMART」というコピーは「商品を買う」のではなく<strong>「自分の価値観を表明する」</strong>行為を促す設計</li>
+          <li>1都3県限定スタートも弱点ではなく、<strong>首都圏トレンドセッターからの口コミ拡散を設計</strong>した戦略的判断</li>
+        </ul>
+      </div>
+      <div class="vs-card n-card">
+        <h3>🩷 なぜ「高糖度・高カロリー」を強みにできたのか</h3>
+        <p><strong>製品の弱点がコンセプトの体現になっている。</strong>高糖度・高カロリーという通常なら否定されるべき製品特性が、「ギルティ消費を肯定する」というブランドコンセプトの証明として機能している。</p>
+        <ul style="margin-top:10px;">
+          <li>「体に悪い」という事実が<strong>「本気のギルティ」を証明</strong>する逆説的な強み</li>
+          <li>中途半端にヘルシーにすることがブランドを壊すことになる</li>
+          <li>コンセプトと製品設計の完全一致が消費者の信頼を生んだ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH6: 4P PROMOTION ===== -->
+<div class="section" id="c6">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 6</span>
+      <h2>4P：特徴的なプロモーション施策</h2>
+    </div>
+    <p style="margin-bottom:20px;">Productと価格は概要比較に留め、最も戦略差が出た<strong>プロモーション</strong>と<strong>流通</strong>に絞る。</p>
+
+    <!-- Green Cola -->
+    <h3 style="color:var(--g-mid);">🟢 Green Cola：LUUPコラボに見る「価値観の重ね合わせ」</h3>
+    <div class="callout callout-g">
+      <p>コラボが説得力を持つのは、両ブランドの<strong>哲学が本質的に重なっている</strong>からだ。「Green Cola＝コーラの常識を壊す」×「LUUP＝移動の常識を壊す」。単なるタイアップではなく、Z世代から「なるほど」という共感を引き出す価値観の共鳴。価値観が一致しないコラボはむしろブランドの信頼を損なうリスクがある。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th style="width:140px;">施策</th><th>内容</th><th style="width:220px;">戦略的意図</th></tr>
+        <tr>
+          <td><strong>WEB CMシリーズ<br>「NO is Smart」</strong></td>
+          <td>岸谷蘭丸・長浜広奈・MON7A・JESSICAの4名を起用。各自の活動場所で自然体に撮影した4篇。2026年5月8日公開</td>
+          <td class="gtd">「広告っぽくない広告」として受容させ、オーガニックなVlog感覚で視聴される。Z世代の「ホンモノしか信用しない」信頼回路に適合</td>
+        </tr>
+        <tr>
+          <td><strong>渋谷ポップアップ<br>（5/9〜10）</strong></td>
+          <td>「広告タレントデビュー」を疑似体験できる参加型イベント。体験者が自身のスマホで撮影・SNS発信できる設計</td>
+          <td class="gtd">来場者自身がUGCを生成するコンテンツジェネレーター。「体験消費」によりブランドへの当事者意識を醸成</td>
+        </tr>
+        <tr>
+          <td><strong>LUUPコラボ<br>（5/12〜25）</strong></td>
+          <td>green cola購入者にLUUP 7分間無料ライドクーポン配布（1人5回まで）。展開エリアを販売チャネルと完全一致させた</td>
+          <td class="gtd">コンビニ限定という流通制約をLUUPの展開エリアと重ねることで「都市部アクティブ若年層」へのピンポイント訴求を実現</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- NOPE -->
+    <h3 style="color:var(--n-mid); margin-top:36px;">🩷 NOPE：「話題を連鎖させる」設計の精緻さ</h3>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th style="width:140px;">施策</th><th>内容</th><th style="width:220px;">戦略的意図</th></tr>
+        <tr>
+          <td><strong>BOSSの自販機<br>ジャック（無許諾）</strong></td>
+          <td>秋葉原等のBOSS自販機にNOPEのステッカーを貼る施策。<strong>社内のBOSSブランド部署への事前許可なし</strong>で実行。事後にBOSSチームが苦笑いしながら容認したエピソードがメディアに露出した</td>
+          <td class="ntd">「社内でも許可を取らないほど本物のゲリラ」という文脈が生まれ、サントリーという大企業らしくない<strong>本気の反逆性</strong>を証明。プロセスそのものがPRストーリーになった</td>
+        </tr>
+        <tr>
+          <td><strong>マゼンタ段ボール<br>箱積み陳列</strong></td>
+          <td>通常は茶色一色の飲料段ボールを全面マゼンタに。量販店の通路・エンド棚に大量積み上げで「マゼンタの壁」を形成</td>
+          <td class="ntd">段ボール箱を「商品に最も近いポスター」と再定義。POPを置けない制約のある店舗でも圧倒的な売り場存在感を創出。陳列写真がSNSで拡散</td>
+        </tr>
+        <tr>
+          <td><strong>「投げ売り陰謀論」<br>カウンター</strong></td>
+          <td>「山積み＝売れ残り」というSNSの噂がピーク時に、カタリナリテールメディアの購買データで「発売後4週連続ペットボトル炭酸No.1」を公式Xで発表</td>
+          <td class="ntd">ネガティブなノイズを<strong>エンターテインメントに昇華</strong>。「実は本当に爆発的に売れていた」という認知的不協和の解消が、迷っていた層への強力な購買喚起になった</td>
+        </tr>
+        <tr>
+          <td><strong>「味覚言語化<br>大喜利」設計</strong></td>
+          <td>99種類以上の香気成分による「表現し難い複層的な味」が、SNS上で「何味に感じるか」を競い合うゲームを<strong>自然発生</strong>させた</td>
+          <td class="ntd">製品設計そのものがバイラルトリガー。「語れるコンテンツ」になることでオーガニックな拡散が継続。広告費ゼロのUGC生成装置として機能した</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH7: BRANDING ===== -->
+<div class="section section-alt" id="c7">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 7</span>
+      <h2>ブランディング：同じ「NO」が持つ正反対の意味</h2>
+    </div>
+
+    <div class="callout callout-b">
+      <p><strong>最も興味深い対比：</strong>両ブランドはともに「否定語（NO / NOPE）」をブランドの核に置いているが、その文脈はまったく正反対である。</p>
+    </div>
+
+    <div class="no-box">
+      <div class="vs-card g-card no-g no-card">
+        <div class="no-word">NO</div>
+        <p><strong>「自律・規律の表明」</strong></p>
+        <p>不要な添加物・社会の不合理な常識に「NO」と言う、賢い自己決定の姿勢。</p>
+        <p style="margin-top:10px; font-size:0.85rem; color:#555;">消費者が「NO」と言う対象：砂糖、人工甘味料、既成概念のコーラ</p>
+        <div class="arrow">自律・コントロール</div>
+      </div>
+      <div class="no-center">≠</div>
+      <div class="vs-card n-card no-n no-card">
+        <div class="no-word">NOPE</div>
+        <p><strong>「解放・享楽の宣言」</strong></p>
+        <p>健康志向に「いいや、今日はやめとく」と言う、規律からの自己解放の姿勢。</p>
+        <p style="margin-top:10px; font-size:0.85rem; color:#555;">消費者が「NOPE」と言う対象：健康志向、自己規律、社会の規範、ガマン</p>
+        <div class="arrow">解放・享楽</div>
+      </div>
+    </div>
+
+    <h3>ブランド一貫性こそが信頼を生む</h3>
+    <div class="vs">
+      <div class="vs-card g-card">
+        <h3>🟢 Green Cola の一貫性</h3>
+        <p>製品（不要な成分の排除）→ ビジュアル（緑＝自然・植物）→ コピー（NO IS SMART）→ キャスト（Z世代を代表する自律した個人）→ コラボ先（既成概念を壊すLUUP）</p>
+        <p style="margin-top:10px; font-size:0.85rem; color:#555;">すべてが「スマートな自己決定」という一軸で貫かれている。</p>
+      </div>
+      <div class="vs-card n-card">
+        <h3>🩷 NOPE の一貫性</h3>
+        <p>製品（Brix値13.3の極端な高糖度）→ ビジュアル（黒×マゼンタの警告色）→ コピー（やみつきになる罪な味。）→ CM（ギルティ監獄）→ 施策（社内許可なしBOSSジャック）</p>
+        <p style="margin-top:10px; font-size:0.85rem; color:#555;">すべてが「本気のギルティ」という一軸で貫かれている。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH8: JOURNEY ===== -->
+<div class="section" id="c8">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 8</span>
+      <h2>カスタマージャーニー：構造の違い</h2>
+    </div>
+
+    <h3 style="color:var(--g-mid);">🟢 Green Cola：デジタル→リアルの自然な流れ</h3>
+    <div class="journey-mini">
+      <div class="jstep">
+        <div class="jdot jdot-g">①</div>
+        <div class="jlabel">認知</div>
+        <div class="jdesc">SNS・WEB CMでZ世代インフルエンサーの発信を視聴</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-g">②</div>
+        <div class="jlabel">共感</div>
+        <div class="jdesc">「この価値観と自分は合う」というアイデンティティ形成</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-g">③</div>
+        <div class="jlabel">検討</div>
+        <div class="jdesc">コンビニでパッケージの成分表示を確認。LUUPクーポンが後押し</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-g">④</div>
+        <div class="jlabel">購買</div>
+        <div class="jdesc">初回トライアル。「思ったより美味しい」体験</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-g">⑤</div>
+        <div class="jlabel">拡散</div>
+        <div class="jdesc">「健康的なコーラ見つけた」という発見喜びをSNS投稿</div>
+      </div>
+    </div>
+    <div class="callout callout-g">
+      <p><strong>設計の特徴：</strong>LUUPコラボが「検討→購買」の転換点として機能。「お得なクーポン」という即物的な理由ではなく、<strong>「スマートな移動手段を使う自分がスマートなコーラを選ぶ」という価値観の一致</strong>が背中を押す設計になっている。</p>
+    </div>
+
+    <h3 style="color:var(--n-mid); margin-top:32px;">🩷 NOPE：マス×ゲリラ→UGC→ルーティン化という連鎖</h3>
+    <div class="journey-mini">
+      <div class="jstep">
+        <div class="jdot jdot-n">①</div>
+        <div class="jlabel">認知</div>
+        <div class="jdesc">テレビCM＋ゲリラ施策（BOSSジャック・原宿ポスター）が同時攻撃</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-n">②</div>
+        <div class="jlabel">話題</div>
+        <div class="jdesc">SNSで「味の言語化大喜利」が自然発生。2週間で認知度50%到達</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-n">③</div>
+        <div class="jlabel">検討</div>
+        <div class="jdesc">マゼンタ段ボールを店頭で目視。「話題のやつだ」→陰謀論カウンターが購買転換</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-n">④</div>
+        <div class="jlabel">体験</div>
+        <div class="jdesc">「なんだこれ」という複層的な味変体験。語りたくなる衝動</div>
+      </div>
+      <div class="jstep">
+        <div class="jdot jdot-n">⑤</div>
+        <div class="jlabel">定着</div>
+        <div class="jdesc">昼・夕方の「今日のご褒美」としてルーティン化。中高年男性がヘビーユーザーに</div>
+      </div>
+    </div>
+    <div class="callout callout-n">
+      <p><strong>設計の特徴：</strong>各施策が次のフェーズへの橋渡しとして機能する<strong>連鎖型</strong>の設計。特に「投げ売り陰謀論→カウンターデータ発表」という流れは、ネガティブな口コミすら購買トリガーに変換する逆転の発想だった。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH9: INSIGHTS ===== -->
+<div class="section section-alt" id="c9">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 9</span>
+      <h2>戦略的インサイト</h2>
+    </div>
+
+    <h3>逆張りマーケティングが機能する3条件（NOPEの成功から）</h3>
+    <div class="points">
+      <div class="point point-n">
+        <div class="label">条件 01</div>
+        <h4>製品がコンセプトを完全に体現していること</h4>
+        <p>「広告は大げさだが製品はそれほどでも」という失望がなく、むしろ<strong>「広告の約束を上回る体験」</strong>を提供できているか。コンセプトと製品が乖離した逆張りは「詐欺」になる。</p>
+      </div>
+      <div class="point point-n">
+        <div class="label">条件 02</div>
+        <h4>「ニッチ」ではなく「隠れた多数」に向けられていること</h4>
+        <p>「健康志向に疲れた人」は実は非常に広い層。逆張りが機能するのは、<strong>みんなが表明できていなかった本音を代弁したとき</strong>だけだ。</p>
+      </div>
+      <div class="point point-n">
+        <div class="label">条件 03</div>
+        <h4>SNS時代の「語りやすさ」を持つこと</h4>
+        <p>「飲むパフェ」「罪な味」「ギルティ」という言語化されたコンセプトは、消費者がSNSで語る際の<strong>フレームとして機能</strong>し、拡散を自走させる。語りにくいコンセプトは話題にならない。</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:32px;">Z世代マーケティングの方法論（Green Colaから）</h3>
+    <div class="points">
+      <div class="point point-g">
+        <div class="label">方法論 01</div>
+        <h4>テレビCMを「使わない」ことが最適解になりうる</h4>
+        <p>Z世代は「広告リテラシー」を持つ。予算があってもテレビCMを選ばない判断は、ターゲットへの深い理解から生まれる。<strong>媒体選択はターゲットへの理解の深さを示す</strong>。</p>
+      </div>
+      <div class="point point-g">
+        <div class="label">方法論 02</div>
+        <h4>コラボは「価値観の重ね合わせ」でなければならない</h4>
+        <p>LUUPコラボが刺さるのは両者の哲学が本質的に重なるから。<strong>価値観が一致しないコラボはブランドの信頼を損なうリスク</strong>がある。</p>
+      </div>
+      <div class="point point-g">
+        <div class="label">方法論 03</div>
+        <h4>流通の「制約」を戦略に読み替える</h4>
+        <p>1都3県限定＝首都圏トレンドセッターへの先行展開という戦略。<strong>「入手困難性」がブランドの価値を高める</strong>こともある。制約はメッセージになる。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-b" style="margin-top:28px;">
+      <p><strong>最重要インサイト：消費者の心理的二面性</strong><br>
+      「自律・抑制型（Green Cola）」と「解放・享楽型（NOPE）」は異なる人間の性質ではなく、<strong>同じ一人の人間が時間帯・気分・シーンによって行き来する二面性</strong>だ。同じ消費者が「朝はGreen Colaで健康的に、仕事で疲れた夕方はNOPEで自分を甘やかす」という使い分けをする可能性がある。現代のマーケティングは「一つの正しいインサイト」ではなく、<strong>「どの側面に、どのシーンで訴求するか」の設計精度</strong>が問われている。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CH10: SUMMARY ===== -->
+<div class="section" id="c10">
+  <div class="wrap">
+    <div class="ch">
+      <span class="ch-num">CHAPTER 10</span>
+      <h2>総括：戦略の本質的な違い</h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr>
+          <th>評価軸</th>
+          <th class="th-g">Green Cola</th>
+          <th class="th-n">ギルティ炭酸 NOPE</th>
+        </tr>
+        <tr>
+          <td class="lbl">市場環境の読み方</td>
+          <td class="gtd">健康志向トレンドを<strong>追い風として直接活用</strong></td>
+          <td class="ntd">健康志向の行き過ぎを<strong>逆張りとして活用</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">製品×コンセプトの一貫性</td>
+          <td class="gtd">非常に高い（引き算の美学がすべてに一貫）</td>
+          <td class="ntd">非常に高い（足し算の快楽がすべてに一貫）</td>
+        </tr>
+        <tr>
+          <td class="lbl">プロモーションの核心</td>
+          <td class="gtd">WEB CM＋LUUPコラボによる<strong>価値観の共鳴</strong></td>
+          <td class="ntd">ゲリラ施策＋陰謀論逆利用＋UGC設計による<strong>話題の連鎖</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">UGC生成の仕組み</td>
+          <td class="gtd">体験イベント×インフルエンサーの<strong>オーガニック発信</strong></td>
+          <td class="ntd">製品設計（99種の味変）自体が<strong>バイラルトリガー</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">短期的インパクト</td>
+          <td class="gtd">限定的（1都3県・デジタル中心）</td>
+          <td class="ntd">圧倒的（2週間で認知50%・50日で5,500万本出荷）</td>
+        </tr>
+        <tr>
+          <td class="lbl">長期的なブランド資産</td>
+          <td class="gtd">健康志向市場の成長トレンドに乗れるポテンシャル</td>
+          <td class="ntd">「ギルティ消費」という<strong>新カテゴリーの先占</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">予算モデル</td>
+          <td class="gtd">低コスト・オーガニック拡散型</td>
+          <td class="ntd">大型マス投資×ゲリラ施策の組み合わせ</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="vs" style="margin-top:28px;">
+      <div class="callout callout-g" style="margin:0;">
+        <p><strong>Green Cola が「NO IS SMART」を選んだ理由：</strong><br>
+        Z世代は「自分の価値観を体現したコンテンツ」を通じてブランドと接続する。機能的訴求を超えて<strong>「この製品を選ぶ行為が、自分のアイデンティティ表明になる」</strong>というフレーミングを採用したことが、このブランディングとプロモーションの必然的な帰結だ。</p>
+      </div>
+      <div class="callout callout-n" style="margin:0;">
+        <p><strong>NOPE が「ギルティ」を選んだ理由：</strong><br>
+        「本当は甘い飲み物が飲みたい」という潜在欲求をタブーとして封印するのではなく、<strong>「人間らしい欲求として肯定する文化的な許可を与える」</strong>ことがNOPEの本質的な役割だ。その許可を最大限に演出するために、テレビCM・ゲリラ・UGC設計のすべてが機能している。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-b" style="margin-top:20px;">
+      <p><strong>最終メッセージ：</strong>市場の「同質化」こそが最大のリスクである。Green ColaNOPEが証明したのは、<strong>「なぜこれをこのやり方で売るのか」という問いに完全に答えられるブランドだけが、消費者の心に刺さる</strong>ということだ。製品設計・ブランディング・プロモーション・流通のすべてを、消費者の深層心理への精緻な共鳴から逆算して設計することが、現代toCマーケティングの本質である。</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<footer>
+  <p>本サマリーはチャプター4〜10の要点抽出版。詳細は <a href="Cola比較レポート.html">Cola比較レポート.html</a> を参照。情報は2026年5月時点のもの。</p>
+</footer>
+
+</body>
+</html>
